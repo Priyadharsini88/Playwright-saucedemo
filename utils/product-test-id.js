@@ -1,4 +1,5 @@
 function toProductTestId(productName) {
+  // SauceDemo builds product data-test IDs from lowercase, hyphenated product names.
   return productName
     .toLowerCase()
     .trim()

@@ -1,6 +1,6 @@
 const { test, expect } = require('../fixtures/test');
 const { invalidUser, lockedOutUser, standardUser } = require('../test-data/users');
-const { backpack } = require('../test-data/products');
+const { backpack, tshirt, jacket } = require('../test-data/products');
 
 test.describe('SauceDemo login', () => {
   test('login page displays the form', async ({ loginPage }) => {
@@ -37,10 +37,12 @@ test.describe('SauceDemo login', () => {
   });
 });
 
-test('standard user can add a product to the cart', async ({
+test('standard user can add products to the cart', async ({
   authenticatedInventory,
 }) => {
-  await authenticatedInventory.addProductToCart(backpack);
+  for (const product of [backpack, tshirt, jacket]) {
+    await authenticatedInventory.addProductToCart(product);
+  }
 
-  await expect(authenticatedInventory.cartBadge).toHaveText('1');
+  await expect(authenticatedInventory.cartBadge).toHaveText('3');
 });

@@ -10,6 +10,7 @@ const test = base.extend({
   inventoryPage: async ({ page }, use) => {
     await use(new InventoryPage(page));
   },
+  // Reuse a logged-in session setup for tests that start on the inventory page.
   authenticatedInventory: async ({ loginPage, inventoryPage }, use) => {
     await loginPage.goto();
     await loginPage.login(standardUser);
